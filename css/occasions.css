@@ -1,0 +1,418 @@
+/* 场合选购页面样式 */
+
+/* 英雄区域 */
+.occasions-hero {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    background: #f5f0eb;
+}
+
+.hero-slide {
+    width: 100%;
+    height: 100%;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-slide.active {
+    display: flex;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+    max-width: 700px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* 场合导航 */
+.occasions-nav {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 70px;
+    z-index: 50;
+    margin-top: -70px;
+    padding-top: 70px;
+}
+
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 0;
+    flex-wrap: wrap;
+}
+
+.nav-tab {
+    padding: 12px 24px;
+    border-radius: 25px;
+    color: #666;
+    font-size: 14px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-tab:hover {
+    background: #faf8f5;
+    color: #d4a574;
+}
+
+.nav-tab.active {
+    background: linear-gradient(135deg, #d4a574, #c49464);
+    color: #fff;
+}
+
+.nav-tab i {
+    font-size: 16px;
+}
+
+/* 场合区块 */
+.occasion-section {
+    padding: 80px 20px;
+}
+
+.occasion-section.alt-bg {
+    background: #faf8f5;
+}
+
+.occasion-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: stretch;
+    margin-bottom: 50px;
+}
+
+.occasion-header.reverse {
+    direction: rtl;
+}
+
+.occasion-header.reverse > * {
+    direction: ltr;
+}
+
+.occasion-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.occasion-tag {
+    display: inline-block;
+    color: #d4a574;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.occasion-info h2 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.occasion-info p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.occasion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #d4a574, #c49464);
+    color: #fff;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.occasion-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.4);
+}
+
+.occasion-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.occasion-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.occasion-image:hover img {
+    transform: scale(1.05);
+}
+
+/* 商品卡片 */
+.occasion-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.product-badge.hot {
+    background: #ff6b6b;
+    color: #fff;
+}
+
+.product-badge.new {
+    background: #7a9e7e;
+    color: #fff;
+}
+
+.product-image {
+    height: 220px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h4 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 12px;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-price .price {
+    font-size: 20px;
+    color: #d4a574;
+    font-weight: bold;
+}
+
+.product-price .original {
+    font-size: 14px;
+    color: #ccc;
+    text-decoration: line-through;
+}
+
+
+/* 引导区域 */
+.occasion-guide {
+    background: linear-gradient(135deg, #d4a574, #c49464);
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.occasion-guide h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.occasion-guide > p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.guide-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.guide-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.guide-card:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-5px);
+}
+
+.guide-card i {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.guide-card h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.guide-card p {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .occasion-header {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .occasion-header.reverse {
+        direction: ltr;
+    }
+    
+    .occasion-image {
+        order: -1;
+    }
+    
+    .occasion-products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .guide-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .occasions-hero {
+        height: 300px;
+    }
+    
+    .hero-content h1 {
+        font-size: 26px;
+    }
+    
+    .nav-tabs {
+        gap: 8px;
+        padding: 10px;
+    }
+    
+    .nav-tab {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    .nav-tab span {
+        display: none;
+    }
+    
+    .occasion-section {
+        padding: 50px 20px;
+    }
+    
+    .occasion-info h2 {
+        font-size: 28px;
+    }
+    
+    .occasion-products {
+        grid-template-columns: 1fr;
+    }
+    
+    .guide-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .guide-cards {
+        grid-template-columns: 1fr;
+    }
+}

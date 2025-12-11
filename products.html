@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全部鲜花 - 花语轩网上花店</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html" class="active">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#" class="search-toggle"><i class="fas fa-search"></i></a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">首页</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>全部鲜花</span>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <main class="products-page">
+        <div class="container">
+            <div class="products-layout">
+                <!-- 左侧筛选器 -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>商品分类</h3>
+                        <ul class="filter-list" id="categoryFilter">
+                            <li><a href="#" class="active" data-category="all">全部鲜花</a></li>
+                            <li><a href="#" data-category="rose">玫瑰花束 <span>(3)</span></a></li>
+                            <li><a href="#" data-category="lily">百合花束 <span>(2)</span></a></li>
+                            <li><a href="#" data-category="sunflower">向日葵 <span>(1)</span></a></li>
+                            <li><a href="#" data-category="carnation">康乃馨 <span>(1)</span></a></li>
+                            <li><a href="#" data-category="mixed">混搭花束 <span>(2)</span></a></li>
+                            <li><a href="#" data-category="basket">花篮 <span>(2)</span></a></li>
+                            <li><a href="#" data-category="plant">绿植盆栽 <span>(1)</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>送花场合</h3>
+                        <ul class="filter-list" id="occasionFilter">
+                            <li><a href="#" data-occasion="love">爱情表白 <span>(4)</span></a></li>
+                            <li><a href="#" data-occasion="birthday">生日祝福 <span>(5)</span></a></li>
+                            <li><a href="#" data-occasion="elder">长辈问候 <span>(3)</span></a></li>
+                            <li><a href="#" data-occasion="business">商务庆典 <span>(2)</span></a></li>
+                            <li><a href="#" data-occasion="friend">友情纪念 <span>(2)</span></a></li>
+                            <li><a href="#" data-occasion="sorry">道歉和好 <span>(1)</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>价格区间</h3>
+                        <ul class="filter-list" id="priceFilter">
+                            <li><a href="#" data-min="0" data-max="99999" class="active">全部价格</a></li>
+                            <li><a href="#" data-min="0" data-max="200">¥200以下</a></li>
+                            <li><a href="#" data-min="200" data-max="300">¥200 - ¥300</a></li>
+                            <li><a href="#" data-min="300" data-max="500">¥300 - ¥500</a></li>
+                            <li><a href="#" data-min="500" data-max="99999">¥500以上</a></li>
+                        </ul>
+                        <div class="price-range">
+                            <input type="number" placeholder="最低价">
+                            <span>-</span>
+                            <input type="number" placeholder="最高价">
+                            <button><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>颜色</h3>
+                        <div class="color-options" id="colorFilter">
+                            <label class="color-option" style="--color: #e74c3c" title="红色">
+                                <input type="checkbox" data-color="red">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #ff9ff3" title="粉色">
+                                <input type="checkbox" data-color="pink">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #fff" title="白色">
+                                <input type="checkbox" data-color="white">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #f1c40f" title="黄色">
+                                <input type="checkbox" data-color="yellow">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #9b59b6" title="紫色">
+                                <input type="checkbox" data-color="purple">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #3498db" title="蓝色">
+                                <input type="checkbox" data-color="blue">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #f39c12" title="橙色">
+                                <input type="checkbox" data-color="orange">
+                                <span class="color-circle"></span>
+                            </label>
+                            <label class="color-option" style="--color: #27ae60" title="绿色">
+                                <input type="checkbox" data-color="green">
+                                <span class="color-circle"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="reset-filters">
+                        <i class="fas fa-redo"></i> 重置筛选
+                    </button>
+                </aside>
+
+                <!-- 右侧商品列表 -->
+                <div class="products-main">
+                    <!-- 排序和视图 -->
+                    <div class="products-toolbar">
+                        <div class="results-count">
+                            共找到 <strong>86</strong> 件商品
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="sort-options">
+                                <label>排序：</label>
+                                <select>
+                                    <option>综合排序</option>
+                                    <option>价格从低到高</option>
+                                    <option>价格从高到低</option>
+                                    <option>销量优先</option>
+                                    <option>最新上架</option>
+                                </select>
+                            </div>
+                            <div class="view-options">
+                                <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                                <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品网格 -->
+                    <div class="products-grid">
+                        <div class="product-card" data-category="rose" data-occasion="love" data-price="999" data-color="red" data-sales="1280" onclick="location.href='product-detail.html?id=1'">
+                            <div class="product-badge">热销</div>
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder1.jpg" alt="热恋红玫瑰">
+                            </div>
+                            <div class="product-info">
+                                <h4>热恋 · 99枝红玫瑰</h4>
+                                <p class="product-desc">浓情蜜意，爱你久久</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 1280</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥999</span>
+                                        <span class="original">¥1299</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="sunflower" data-occasion="birthday,friend" data-price="168" data-color="yellow" data-sales="856" onclick="location.href='product-detail.html?id=2'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder4.jpg" alt="向日葵花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>阳光灿烂 · 6枝向日葵</h4>
+                                <p class="product-desc">愿你永远向阳而生</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 856</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥168</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="rose" data-occasion="love,birthday" data-price="399" data-color="pink" data-sales="652" onclick="location.href='product-detail.html?id=3'">
+                            <div class="product-badge new">新品</div>
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder2.jpg" alt="粉玫瑰花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>初见 · 33枝粉玫瑰</h4>
+                                <p class="product-desc">三生三世，只爱你一人</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 652</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥399</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="carnation" data-occasion="elder" data-price="199" data-color="pink" data-sales="1024" onclick="location.href='product-detail.html?id=4'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder7.jpg" alt="康乃馨花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>感恩有您 · 19枝康乃馨</h4>
+                                <p class="product-desc">妈妈，您辛苦了</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 1024</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥199</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="rose" data-occasion="love,sorry" data-price="299" data-color="orange" data-sales="486" onclick="location.href='product-detail.html?id=5'">
+                            <div class="product-badge sale">特惠</div>
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder3.jpg" alt="香槟玫瑰">
+                            </div>
+                            <div class="product-info">
+                                <h4>永恒 · 19枝香槟玫瑰</h4>
+                                <p class="product-desc">爱你是我最美的决定</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 486</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥299</span>
+                                        <span class="original">¥359</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="lily" data-occasion="elder,birthday" data-price="268" data-color="white" data-sales="328" onclick="location.href='product-detail.html?id=6'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder8.jpg" alt="白百合花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>纯洁祝福 · 11枝白百合</h4>
+                                <p class="product-desc">愿你被世界温柔以待</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 328</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥268</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="basket" data-occasion="business" data-price="688" data-color="red" data-sales="256" onclick="location.href='product-detail.html?id=7'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/flower05.jpg" alt="开业花篮">
+                            </div>
+                            <div class="product-info">
+                                <h4>鸿运当头 · 开业花篮</h4>
+                                <p class="product-desc">生意兴隆，财源广进</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 256</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥688</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="mixed" data-occasion="friend" data-price="188" data-color="yellow" data-sales="168" onclick="location.href='product-detail.html?id=8'">
+                            <div class="product-badge new">新品</div>
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/you_3.jpg" alt="毕业花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>前程似锦 · 毕业花束</h4>
+                                <p class="product-desc">愿你前程似锦，未来可期</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 168</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥188</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="mixed" data-occasion="birthday" data-price="258" data-color="pink" data-sales="412" onclick="location.href='product-detail.html?id=9'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/flower06.jpg" alt="混搭花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>缤纷祝福 · 混搭花束</h4>
+                                <p class="product-desc">多彩人生，精彩每一天</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 412</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥258</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="lily" data-occasion="birthday,love" data-price="328" data-color="pink" data-sales="286" onclick="location.href='product-detail.html?id=10'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder5.jpg" alt="粉百合花束">
+                            </div>
+                            <div class="product-info">
+                                <h4>甜蜜时光 · 粉百合花束</h4>
+                                <p class="product-desc">愿你被世界温柔以待</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 286</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥328</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="basket" data-occasion="elder" data-price="358" data-color="pink" data-sales="198" onclick="location.href='product-detail.html?id=11'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder6.jpg" alt="温馨花篮">
+                            </div>
+                            <div class="product-info">
+                                <h4>温馨祝福 · 混搭花篮</h4>
+                                <p class="product-desc">愿您幸福安康</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 198</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥358</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="plant" data-occasion="business" data-price="128" data-color="green" data-sales="156" onclick="location.href='product-detail.html?id=12'">
+                            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                            <div class="product-img">
+                                <img src="images/elder9.jpg" alt="绿植盆栽">
+                            </div>
+                            <div class="product-info">
+                                <h4>绿意盎然 · 观叶绿植</h4>
+                                <p class="product-desc">净化空气，美化生活</p>
+                                <div class="product-meta">
+                                    <span class="sales">已售 156</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                                </div>
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span class="current">¥128</span>
+                                    </div>
+                                    <button class="add-cart"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagination">
+                        <button class="page-btn disabled"><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <span class="page-dots">...</span>
+                        <button class="page-btn">8</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html#team">花艺师团队</a></li>
+                    <li><a href="contact.html">门店地址</a></li>
+                    <li><a href="contact.html">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="help.html">配送说明</a></li>
+                    <li><a href="help.html#service">售后服务</a></li>
+                    <li><a href="help.html">常见问题</a></li>
+                    <li><a href="help.html">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="products.html?category=rose">玫瑰花束</a></li>
+                    <li><a href="products.html?category=lily">百合花束</a></li>
+                    <li><a href="products.html?category=sunflower">向日葵</a></li>
+                    <li><a href="products.html?category=plant">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="tel:400-888-8888">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="mailto:service@huayuxuan.com">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        // 收藏按钮
+        document.querySelectorAll('.product-wishlist').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.product-card');
+                const id = card.getAttribute('onclick')?.match(/id=(\d+)/)?.[1] || Date.now().toString();
+                const name = card.querySelector('h4').textContent;
+                const image = card.querySelector('.product-img img').src;
+                const priceText = card.querySelector('.product-price .current').textContent;
+                const price = parseInt(priceText.replace('¥', ''));
+                const originalEl = card.querySelector('.product-price .original');
+                const originalPrice = originalEl ? parseInt(originalEl.textContent.replace('¥', '')) : null;
+                
+                const icon = this.querySelector('i');
+                const isFavorited = icon.classList.contains('fas');
+                
+                if (isFavorited) {
+                    FavoritesManager.removeFavorite(id);
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    icon.style.color = '';
+                    alert('已取消收藏');
+                } else {
+                    FavoritesManager.addFavorite({
+                        id: id,
+                        name: name,
+                        image: image,
+                        price: price,
+                        originalPrice: originalPrice
+                    });
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    icon.style.color = '#ff6b6b';
+                    alert('已添加到收藏');
+                }
+            });
+        });
+
+        // 加入购物车
+        document.querySelectorAll('.add-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.product-card');
+                const id = card.getAttribute('onclick')?.match(/id=(\d+)/)?.[1] || Date.now().toString();
+                const name = card.querySelector('h4').textContent;
+                const image = card.querySelector('.product-img img').src;
+                const priceText = card.querySelector('.product-price .current').textContent;
+                const price = parseInt(priceText.replace('¥', ''));
+                const originalEl = card.querySelector('.product-price .original');
+                const originalPrice = originalEl ? parseInt(originalEl.textContent.replace('¥', '')) : null;
+                
+                CartManager.addItem({
+                    id: id,
+                    name: name,
+                    image: image,
+                    price: price,
+                    originalPrice: originalPrice,
+                    spec: '默认规格',
+                    quantity: 1
+                });
+                
+                alert('已加入购物车！');
+            });
+        });
+
+        // 视图切换
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const view = this.dataset.view;
+                document.querySelector('.products-grid').className = 'products-grid ' + view + '-view';
+            });
+        });
+
+        // 分页
+        document.querySelectorAll('.page-btn:not(.disabled)').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.querySelector('i')) {
+                    document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="js/products.js"></script>
+</body>
+</html>

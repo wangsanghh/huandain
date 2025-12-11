@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 花语轩网上花店</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html" class="active">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="products.html"><i class="fas fa-search"></i></a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面横幅 -->
+    <section class="page-banner contact-banner">
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <h1>联系我们</h1>
+            <p>期待与您的每一次沟通</p>
+        </div>
+    </section>
+
+    <!-- 联系信息和表单 -->
+    <section class="section contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- 左侧联系信息 -->
+                <div class="contact-info">
+                    <h3>联系方式</h3>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>客服热线</h4>
+                                <p><a href="tel:400-888-8888">400-888-8888</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>服务时间</h4>
+                                <p>周一至周日 9:00 - 21:00</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>电子邮箱</h4>
+                                <p><a href="mailto:service@huayuxuan.com">service@huayuxuan.com</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-weixin"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>微信公众号</h4>
+                                <p>搜索"花语轩"或扫描二维码关注</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>公司地址</h4>
+                                <p>上海市浦东新区陆家嘴环路1000号<br>恒生银行大厦28层</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧联系表单 -->
+                <div class="contact-form-wrapper">
+                    <h3>在线留言</h3>
+                    <form class="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>您的姓名 *</label>
+                                <input type="text" placeholder="请输入姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label>联系电话 *</label>
+                                <input type="tel" placeholder="请输入手机号" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>电子邮箱</label>
+                                <input type="email" placeholder="请输入邮箱（选填）">
+                            </div>
+                            <div class="form-group">
+                                <label>问题类型 *</label>
+                                <select required>
+                                    <option value="">请选择问题类型</option>
+                                    <option value="order">订单咨询</option>
+                                    <option value="product">商品咨询</option>
+                                    <option value="delivery">配送问题</option>
+                                    <option value="refund">退款/售后</option>
+                                    <option value="cooperation">商务合作</option>
+                                    <option value="other">其他问题</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>留言内容 *</label>
+                                <textarea placeholder="请详细描述您的问题或建议，我们会尽快回复您..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> 提交留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 地图区域 -->
+    <section class="section map-section">
+        <div class="container">
+            <span class="section-tag center">Location</span>
+            <h2 class="section-title center">门店位置</h2>
+            <p class="section-desc center">欢迎来到我们的线下体验店，感受花艺的魅力</p>
+            <div class="map-container">
+                <!-- 使用静态地图图片 -->
+                <img src="https://restapi.amap.com/v3/staticmap?location=121.499718,31.239703&zoom=15&size=1200*400&markers=mid,,A:121.499718,31.239703&key=your_amap_key" 
+                     alt="花语轩门店位置"
+                     onerror="this.src='images/shangye.jpg'">
+                <div class="map-info">
+                    <div class="map-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>上海市浦东新区陆家嘴环路1000号 恒生银行大厦28层</p>
+                    </div>
+                    <a href="https://uri.amap.com/marker?position=121.499718,31.239703&name=花语轩&coordinate=gaode" 
+                       target="_blank" class="map-btn">
+                        <i class="fas fa-directions"></i> 导航到这里
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 快速联系卡片 -->
+    <section class="section" style="background: #fff; padding-top: 0;">
+        <div class="container">
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(135deg, #07c160, #06ad56);">
+                        <i class="fab fa-weixin"></i>
+                    </div>
+                    <h3>微信客服</h3>
+                    <p>添加微信客服，获取一对一专属服务，随时解答您的疑问</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(135deg, #1677ff, #0958d9);">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>在线客服</h3>
+                    <p>点击右下角客服图标，即可与在线客服实时沟通</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a);">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>电话咨询</h3>
+                    <p>拨打400-888-8888，专业客服团队为您服务</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(135deg, #ffc107, #e0a800);">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>到店体验</h3>
+                    <p>欢迎来到线下门店，亲身感受花艺的魅力</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html#team">花艺师团队</a></li>
+                    <li><a href="about.html#store">门店地址</a></li>
+                    <li><a href="contact.html">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="help.html">配送说明</a></li>
+                    <li><a href="help.html#service">售后服务</a></li>
+                    <li><a href="help.html#faq">常见问题</a></li>
+                    <li><a href="help.html">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="products.html?category=rose">玫瑰花束</a></li>
+                    <li><a href="products.html?category=lily">百合花束</a></li>
+                    <li><a href="products.html?category=sunflower">向日葵</a></li>
+                    <li><a href="products.html?category=plant">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="tel:400-888-8888">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="mailto:service@huayuxuan.com">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 表单提交
+        function submitContactForm(e) {
+            e.preventDefault();
+            
+            const btn = document.querySelector('.contact-form button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...';
+            btn.disabled = true;
+            
+            // 模拟提交
+            setTimeout(() => {
+                alert('感谢您的留言！\n\n我们已收到您的信息，客服人员会在24小时内与您联系。');
+                
+                // 重置表单
+                document.querySelector('.contact-form').reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

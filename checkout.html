@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算 - 花语轩网上花店</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+    <script src="js/address.js"></script>
+    <script src="js/orders.js"></script>
+    <style>
+        /* 地址选择器样式 */
+        .saved-addresses {
+            margin-bottom: 20px;
+        }
+        .address-selector-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .btn-new-address, .btn-use-saved {
+            background: none;
+            border: 1px solid #e8b4b8;
+            color: #e8b4b8;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        .btn-new-address:hover, .btn-use-saved:hover {
+            background: #e8b4b8;
+            color: #fff;
+        }
+        .btn-use-saved {
+            margin-top: 15px;
+        }
+        .address-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .address-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .address-option:hover {
+            border-color: #e8b4b8;
+        }
+        .address-option.selected {
+            border-color: #e8b4b8;
+            background: #fdf5f6;
+        }
+        .address-option input {
+            margin-right: 12px;
+            margin-top: 3px;
+            accent-color: #e8b4b8;
+        }
+        .address-content {
+            flex: 1;
+            position: relative;
+        }
+        .default-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #e8b4b8;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .address-name-phone {
+            margin-bottom: 5px;
+        }
+        .addr-name {
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        .addr-phone {
+            color: #666;
+        }
+        .address-detail {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .new-address-form {
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+        .save-address-option {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+        .save-address-option label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+        }
+        .save-address-option input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            accent-color: #e8b4b8;
+        }
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .modal-header h3 {
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: #666;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .modal-body .form-group {
+            margin-bottom: 20px;
+        }
+        .modal-body label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .modal-body .required {
+            color: #ff6b6b;
+        }
+        .modal-body input[type="text"],
+        .modal-body input[type="tel"],
+        .modal-body select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .modal-body input:focus,
+        .modal-body select:focus {
+            outline: none;
+            border-color: #e8b4b8;
+        }
+        .modal-body .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .modal-body .form-group label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            vertical-align: middle;
+            accent-color: #e8b4b8;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding: 20px 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .modal-footer button {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .modal-footer .btn-cancel {
+            background: #f5f5f5;
+            border: none;
+            color: #666;
+        }
+        .modal-footer .btn-cancel:hover {
+            background: #eee;
+        }
+        .modal-footer .btn-confirm {
+            background: linear-gradient(135deg, #e8b4b8, #d4a574);
+            border: none;
+            color: #fff;
+        }
+        .modal-footer .btn-confirm:hover {
+            opacity: 0.9;
+        }
+        /* 无地址提示 */
+        .no-address-tip {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fdf5f6;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        .no-address-tip p {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .no-address-tip .btn-new-address {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="products.html"><i class="fas fa-search"></i></a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="checkout-container">
+        <h1 class="page-title">确认订单</h1>
+        
+        <!-- 结算步骤 -->
+        <div class="checkout-steps">
+            <div class="step completed">
+                <span class="step-number"><i class="fas fa-check"></i></span>
+                <span class="step-text">购物车</span>
+            </div>
+            <div class="step-line completed"></div>
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span class="step-text">填写信息</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-text">完成订单</span>
+            </div>
+        </div>
+
+        <div class="checkout-content">
+            <!-- 左侧表单 -->
+            <div class="checkout-form">
+                <!-- 收货信息 -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        收货信息
+                    </h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>收件人姓名 <span class="required">*</span></label>
+                            <input type="text" placeholder="请输入收件人姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 <span class="required">*</span></label>
+                            <input type="tel" placeholder="请输入手机号码">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>所在省份 <span class="required">*</span></label>
+                            <select>
+                                <option value="">请选择省份</option>
+                                <option value="beijing">北京市</option>
+                                <option value="shanghai">上海市</option>
+                                <option value="guangdong">广东省</option>
+                                <option value="zhejiang">浙江省</option>
+                                <option value="jiangsu">江苏省</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所在城市 <span class="required">*</span></label>
+                            <select>
+                                <option value="">请选择城市</option>
+                                <option value="city1">市辖区</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>详细地址 <span class="required">*</span></label>
+                        <input type="text" placeholder="请输入详细地址（街道、门牌号等）">
+                    </div>
+                </div>
+
+                <!-- 配送时间 -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-clock"></i>
+                        配送时间
+                    </h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>送达日期 <span class="required">*</span></label>
+                            <input type="date" min="2025-12-10">
+                        </div>
+                        <div class="form-group">
+                            <label>期望时间段</label>
+                            <select>
+                                <option value="">请选择时间段</option>
+                                <option value="morning">上午 (9:00-12:00)</option>
+                                <option value="afternoon">下午 (12:00-18:00)</option>
+                                <option value="evening">晚间 (18:00-21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="delivery-options">
+                        <label class="delivery-option selected">
+                            <input type="radio" name="delivery" value="standard" checked>
+                            <div class="time-slot">标准配送</div>
+                            <div class="time-desc">次日送达 · 免运费</div>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="express">
+                            <div class="time-slot">加急配送</div>
+                            <div class="time-desc">当日送达 · +¥20</div>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="scheduled">
+                            <div class="time-slot">预约配送</div>
+                            <div class="time-desc">指定日期 · 免运费</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 贺卡留言 -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-envelope-open-text"></i>
+                        贺卡留言（选填）
+                    </h2>
+                    <div class="form-group full-width">
+                        <label>留言内容</label>
+                        <textarea placeholder="写下您想对TA说的话，我们会随花附上精美贺卡..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" style="margin-right: 8px;">
+                            匿名赠送（不显示寄件人信息）
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 支付方式 -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-credit-card"></i>
+                        支付方式
+                    </h2>
+                    <div class="payment-methods">
+                        <label class="payment-method selected">
+                            <input type="radio" name="payment" value="wechat" checked>
+                            <div class="payment-icon wechat">
+                                <i class="fab fa-weixin"></i>
+                            </div>
+                            <div class="payment-info">
+                                <div class="payment-name">微信支付</div>
+                                <div class="payment-desc">推荐使用，安全便捷</div>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="alipay">
+                            <div class="payment-icon alipay">
+                                <i class="fab fa-alipay"></i>
+                            </div>
+                            <div class="payment-info">
+                                <div class="payment-name">支付宝</div>
+                                <div class="payment-desc">支持花呗分期</div>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="card">
+                            <div class="payment-icon card">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="payment-info">
+                                <div class="payment-name">银行卡</div>
+                                <div class="payment-desc">支持各大银行</div>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="cod">
+                            <div class="payment-icon cod">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="payment-info">
+                                <div class="payment-name">货到付款</div>
+                                <div class="payment-desc">仅限部分地区</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧订单摘要 -->
+            <aside class="order-summary">
+                <h2 class="summary-title">订单摘要</h2>
+                
+                <!-- 商品列表 -->
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=200" alt="红玫瑰花束">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">热恋 · 19枝红玫瑰花束</div>
+                            <div class="item-spec">规格：精美包装 / 含贺卡</div>
+                            <div class="item-price-qty">
+                                <span class="item-price">¥199</span>
+                                <span class="item-qty">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=200" alt="向日葵花束">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">阳光灿烂 · 6枝向日葵花束</div>
+                            <div class="item-spec">规格：标准包装</div>
+                            <div class="item-price-qty">
+                                <span class="item-price">¥168</span>
+                                <span class="item-qty">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=200" alt="百合花束">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">纯洁祝福 · 11枝白百合</div>
+                            <div class="item-spec">规格：豪华包装 / 含花瓶</div>
+                            <div class="item-price-qty">
+                                <span class="item-price">¥258</span>
+                                <span class="item-qty">x1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 价格明细 -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span class="label">商品总价</span>
+                        <span class="value">¥625</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="label">运费</span>
+                        <span class="value">¥0</span>
+                    </div>
+                    <div class="price-row discount">
+                        <span class="label">优惠</span>
+                        <span class="value">-¥50</span>
+                    </div>
+                    <div class="coupon-input">
+                        <input type="text" placeholder="输入优惠码">
+                        <button>使用</button>
+                    </div>
+                </div>
+
+                <!-- 总价和提交 -->
+                <div class="total-section">
+                    <div class="total-row">
+                        <span class="total-label">应付总额</span>
+                        <span class="total-price"><small>¥</small>575</span>
+                    </div>
+                    <button class="submit-btn" onclick="submitOrder()">
+                        <i class="fas fa-lock"></i> 提交订单
+                    </button>
+                    <div class="secure-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>您的支付信息将被安全加密处理</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 新增地址弹窗 -->
+    <div class="modal" id="newAddressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新增收货地址</h3>
+                <button class="modal-close" onclick="closeNewAddressModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>收件人 <span class="required">*</span></label>
+                    <input type="text" id="newAddrName" placeholder="请输入收件人姓名">
+                </div>
+                <div class="form-group">
+                    <label>手机号 <span class="required">*</span></label>
+                    <input type="tel" id="newAddrPhone" placeholder="请输入手机号码">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>省份 <span class="required">*</span></label>
+                        <select id="newAddrProvince">
+                            <option value="">请选择省份</option>
+                            <option value="北京市">北京市</option>
+                            <option value="上海市">上海市</option>
+                            <option value="广东省">广东省</option>
+                            <option value="浙江省">浙江省</option>
+                            <option value="江苏省">江苏省</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>城市 <span class="required">*</span></label>
+                        <select id="newAddrCity">
+                            <option value="">请选择城市</option>
+                            <option value="市辖区">市辖区</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>详细地址 <span class="required">*</span></label>
+                    <input type="text" id="newAddrDetail" placeholder="请输入详细地址（街道、门牌号等）">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="newAddrDefault"> 设为默认地址
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeNewAddressModal()">取消</button>
+                <button class="btn-confirm" onclick="saveNewAddress()">保存并使用</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">品牌故事</a></li>
+                    <li><a href="#">花艺师团队</a></li>
+                    <li><a href="#">门店地址</a></li>
+                    <li><a href="#">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">配送说明</a></li>
+                    <li><a href="#">售后服务</a></li>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="#">玫瑰花束</a></li>
+                    <li><a href="#">百合花束</a></li>
+                    <li><a href="#">向日葵</a></li>
+                    <li><a href="#">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="#">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="#">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

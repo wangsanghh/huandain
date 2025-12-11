@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 花语轩网上花店</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="products.html"><i class="fas fa-search"></i></a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 购物车主体 -->
+    <main class="cart-page">
+        <div class="container">
+            <h1 class="page-title">我的购物车</h1>
+
+            <div class="cart-layout">
+                <!-- 购物车列表 -->
+                <div class="cart-main">
+                    <!-- 表头 -->
+                    <div class="cart-header">
+                        <label class="select-all">
+                            <input type="checkbox" id="selectAll" checked>
+                            <span>全选</span>
+                        </label>
+                        <span class="col-product">商品信息</span>
+                        <span class="col-price">单价</span>
+                        <span class="col-quantity">数量</span>
+                        <span class="col-subtotal">小计</span>
+                        <span class="col-action">操作</span>
+                    </div>
+
+                    <!-- 购物车商品列表 -->
+                    <div class="cart-items">
+                        <!-- 由 JavaScript 动态渲染 -->
+                    </div>
+
+                    <!-- 底部操作栏 -->
+                    <div class="cart-footer">
+                        <div class="footer-left">
+                            <label class="select-all">
+                                <input type="checkbox" checked>
+                                <span>全选</span>
+                            </label>
+                            <button class="btn-delete-selected">删除选中</button>
+                            <button class="btn-clear">清空购物车</button>
+                        </div>
+                        <div class="footer-right">
+                            <span class="selected-count">已选 <strong>0</strong> 件</span>
+                            <span class="total-text">合计：</span>
+                            <span class="total-price">¥0</span>
+                            <button class="btn-checkout" onclick="location.href='checkout.html'">去结算</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧结算栏 -->
+                <aside class="cart-sidebar">
+                    <div class="summary-card">
+                        <h3>订单摘要</h3>
+                        <div class="summary-row">
+                            <span>商品总价</span>
+                            <span>¥0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>运费</span>
+                            <span class="free">免运费</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>优惠</span>
+                            <span class="discount">-¥0</span>
+                        </div>
+                        <div class="coupon-section">
+                            <input type="text" placeholder="输入优惠码">
+                            <button>使用</button>
+                        </div>
+                        <div class="summary-total">
+                            <span>应付总额</span>
+                            <span class="total">¥0</span>
+                        </div>
+                        <button class="btn-checkout-main" onclick="location.href='checkout.html'">
+                            去结算
+                        </button>
+                        <a href="products.html" class="continue-shopping">
+                            <i class="fas fa-arrow-left"></i> 继续购物
+                        </a>
+                    </div>
+
+                    <!-- 猜你喜欢 -->
+                    <div class="recommend-card">
+                        <h3>猜你喜欢</h3>
+                        <div class="recommend-list">
+                            <a href="product-detail.html?id=4" class="recommend-item">
+                                <img src="images/elder2.jpg" alt="粉玫瑰">
+                                <div class="recommend-info">
+                                    <span class="name">初见 · 33枝粉玫瑰</span>
+                                    <span class="price">¥399</span>
+                                </div>
+                            </a>
+                            <a href="product-detail.html?id=5" class="recommend-item">
+                                <img src="images/elder7.jpg" alt="康乃馨">
+                                <div class="recommend-info">
+                                    <span class="name">感恩有您 · 19枝康乃馨</span>
+                                    <span class="price">¥199</span>
+                                </div>
+                            </a>
+                            <a href="product-detail.html?id=6" class="recommend-item">
+                                <img src="images/elder3.jpg" alt="香槟玫瑰">
+                                <div class="recommend-info">
+                                    <span class="name">永恒 · 19枝香槟玫瑰</span>
+                                    <span class="price">¥299</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html#team">花艺师团队</a></li>
+                    <li><a href="contact.html">门店地址</a></li>
+                    <li><a href="contact.html">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="help.html">配送说明</a></li>
+                    <li><a href="help.html#service">售后服务</a></li>
+                    <li><a href="help.html">常见问题</a></li>
+                    <li><a href="help.html">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="products.html?category=rose">玫瑰花束</a></li>
+                    <li><a href="products.html?category=lily">百合花束</a></li>
+                    <li><a href="products.html?category=sunflower">向日葵</a></li>
+                    <li><a href="products.html?category=plant">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="tel:400-888-8888">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="mailto:service@huayuxuan.com">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化购物车
+        CartManager.initDefaultCart();
+        
+        // 渲染购物车列表
+        function renderCart() {
+            const cart = CartManager.getCart();
+            const cartItemsContainer = document.querySelector('.cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>购物车是空的</p>
+                        <a href="products.html" class="btn-shop">去逛逛</a>
+                    </div>
+                `;
+                updateTotal();
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item" data-id="${item.id}">
+                    <label class="item-select">
+                        <input type="checkbox" checked>
+                    </label>
+                    <div class="item-product">
+                        <a href="product-detail.html?id=${item.id}" class="item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </a>
+                        <div class="item-info">
+                            <a href="product-detail.html?id=${item.id}" class="item-name">${item.name}</a>
+                            <p class="item-spec">${item.spec}</p>
+                        </div>
+                    </div>
+                    <div class="item-price">
+                        <span class="current">¥${item.price}</span>
+                        ${item.originalPrice ? `<span class="original">¥${item.originalPrice}</span>` : ''}
+                    </div>
+                    <div class="item-quantity">
+                        <button class="qty-btn minus">-</button>
+                        <input type="number" value="${item.quantity}" min="1" max="99">
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <div class="item-subtotal">¥${item.price * item.quantity}</div>
+                    <div class="item-action">
+                        <button class="btn-favorite" title="移入收藏"><i class="far fa-heart"></i></button>
+                        <button class="btn-delete" title="删除"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            
+            bindCartEvents();
+            updateTotal();
+        }
+        
+        // 绑定购物车事件
+        function bindCartEvents() {
+            // 数量调整
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const item = this.closest('.cart-item');
+                    const id = item.dataset.id;
+                    const input = this.parentElement.querySelector('input');
+                    let value = parseInt(input.value);
+                    
+                    if (this.classList.contains('minus') && value > 1) {
+                        value--;
+                    } else if (this.classList.contains('plus') && value < 99) {
+                        value++;
+                    }
+                    
+                    input.value = value;
+                    CartManager.updateQuantity(id, value);
+                    updateItemSubtotal(item);
+                    updateTotal();
+                });
+            });
+            
+            // 数量输入
+            document.querySelectorAll('.item-quantity input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const item = this.closest('.cart-item');
+                    const id = item.dataset.id;
+                    let value = parseInt(this.value) || 1;
+                    value = Math.max(1, Math.min(99, value));
+                    this.value = value;
+                    CartManager.updateQuantity(id, value);
+                    updateItemSubtotal(item);
+                    updateTotal();
+                });
+            });
+            
+            // 删除商品
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (confirm('确定要删除这件商品吗？')) {
+                        const item = this.closest('.cart-item');
+                        const id = item.dataset.id;
+                        CartManager.removeItem(id);
+                        renderCart();
+                    }
+                });
+            });
+            
+            // 单个选择
+            document.querySelectorAll('.item-select input').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    updateSelectAllState();
+                    updateTotal();
+                });
+            });
+            
+            // 收藏
+            document.querySelectorAll('.btn-favorite').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('far');
+                    icon.classList.toggle('fas');
+                    if (icon.classList.contains('fas')) {
+                        icon.style.color = '#ff6b6b';
+                        alert('已添加到收藏');
+                    } else {
+                        icon.style.color = '';
+                    }
+                });
+            });
+        }
+
+        // 全选功能
+        document.querySelectorAll('#selectAll, .select-all input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const isChecked = this.checked;
+                document.querySelectorAll('.item-select input, .select-all input, #selectAll').forEach(cb => {
+                    cb.checked = isChecked;
+                });
+                updateTotal();
+            });
+        });
+
+        // 更新单项小计
+        function updateItemSubtotal(item) {
+            const price = parseInt(item.querySelector('.item-price .current').textContent.replace('¥', ''));
+            const quantity = parseInt(item.querySelector('.item-quantity input').value);
+            item.querySelector('.item-subtotal').textContent = '¥' + (price * quantity);
+        }
+
+        // 更新总计
+        function updateTotal() {
+            let total = 0;
+            let count = 0;
+            
+            document.querySelectorAll('.cart-item').forEach(item => {
+                const checkbox = item.querySelector('.item-select input');
+                if (checkbox && checkbox.checked) {
+                    const subtotalEl = item.querySelector('.item-subtotal');
+                    const qtyInput = item.querySelector('.item-quantity input');
+                    if (subtotalEl && qtyInput) {
+                        const subtotal = parseInt(subtotalEl.textContent.replace('¥', '')) || 0;
+                        total += subtotal;
+                        count += parseInt(qtyInput.value) || 0;
+                    }
+                }
+            });
+            
+            document.querySelector('.selected-count strong').textContent = count;
+            document.querySelector('.total-price').textContent = '¥' + total;
+            
+            const summaryTotal = document.querySelector('.summary-total .total');
+            if (summaryTotal) summaryTotal.textContent = '¥' + total;
+            
+            const summarySubtotal = document.querySelector('.summary-card .summary-row:first-child span:last-child');
+            if (summarySubtotal) summarySubtotal.textContent = '¥' + total;
+            
+            CartManager.updateCartCount();
+        }
+
+        // 删除选中
+        document.querySelector('.btn-delete-selected').addEventListener('click', function() {
+            const selected = document.querySelectorAll('.item-select input:checked');
+            if (selected.length === 0) {
+                alert('请先选择要删除的商品');
+                return;
+            }
+            if (confirm('确定要删除选中的 ' + selected.length + ' 件商品吗？')) {
+                selected.forEach(cb => {
+                    const id = cb.closest('.cart-item').dataset.id;
+                    CartManager.removeItem(id);
+                });
+                renderCart();
+            }
+        });
+
+        // 清空购物车
+        document.querySelector('.btn-clear').addEventListener('click', function() {
+            const cart = CartManager.getCart();
+            if (cart.length === 0) {
+                alert('购物车已经是空的');
+                return;
+            }
+            if (confirm('确定要清空购物车吗？')) {
+                CartManager.clearCart();
+                renderCart();
+            }
+        });
+        
+        // 更新全选状态
+        function updateSelectAllState() {
+            const allItems = document.querySelectorAll('.item-select input');
+            const checkedItems = document.querySelectorAll('.item-select input:checked');
+            const allChecked = allItems.length > 0 && allItems.length === checkedItems.length;
+            document.querySelectorAll('#selectAll, .select-all input').forEach(cb => {
+                cb.checked = allChecked;
+            });
+        }
+
+        // 初始化渲染
+        renderCart();
+    </script>
+</body>
+</html>

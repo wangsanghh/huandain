@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心 - 花语轩网上花店</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/address.js"></script>
+    <script src="js/orders.js"></script>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products.html">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="products.html"><i class="fas fa-search"></i></a>
+                <a href="user.html" class="active"><i class="fas fa-user"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 用户中心主体 -->
+    <main class="user-container">
+        <div class="container">
+            <div class="user-layout">
+                <!-- 左侧边栏 -->
+                <aside class="user-sidebar">
+                    <!-- 用户信息卡片 -->
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <img src="images/avatar.jpg" alt="用户头像">
+                            <span class="avatar-edit"><i class="fas fa-camera"></i></span>
+                        </div>
+                        <h3 class="user-name">用户111</h3>
+                        <p class="user-level"><i class="fas fa-crown"></i> 黄金会员</p>
+                        <div class="user-stats">
+                            <div class="stat">
+                                <span class="num">12</span>
+                                <span class="label">订单</span>
+                            </div>
+                            <div class="stat">
+                                <span class="num">8</span>
+                                <span class="label">收藏</span>
+                            </div>
+                            <div class="stat">
+                                <span class="num">520</span>
+                                <span class="label">积分</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 侧边导航 -->
+                    <nav class="user-nav">
+                        <a href="#orders" class="nav-item active" data-tab="orders">
+                            <i class="fas fa-file-alt"></i> 我的订单
+                        </a>
+                        <a href="#address" class="nav-item" data-tab="address">
+                            <i class="fas fa-map-marker-alt"></i> 收货地址
+                        </a>
+                        <a href="#favorites" class="nav-item" data-tab="favorites">
+                            <i class="fas fa-heart"></i> 我的收藏
+                        </a>
+                        <a href="#profile" class="nav-item" data-tab="profile">
+                            <i class="fas fa-user-cog"></i> 账户设置
+                        </a>
+                        <a href="#coupons" class="nav-item" data-tab="coupons">
+                            <i class="fas fa-ticket-alt"></i> 优惠券
+                        </a>
+                        <a href="index.html" class="nav-item logout">
+                            <i class="fas fa-sign-out-alt"></i> 退出登录
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- 右侧内容区 -->
+                <div class="user-content">
+                    <!-- 我的订单 -->
+                    <section id="orders" class="content-section active">
+                        <div class="section-header">
+                            <h2>我的订单</h2>
+                            <a href="#" class="view-all">查看全部订单 <i class="fas fa-angle-right"></i></a>
+                        </div>
+
+                        <!-- 订单状态标签 -->
+                        <div class="order-tabs">
+                            <button class="order-tab active" data-status="all">全部</button>
+                            <button class="order-tab" data-status="pending">待付款 <span class="badge">1</span></button>
+                            <button class="order-tab" data-status="processing">待发货 <span class="badge">1</span></button>
+                            <button class="order-tab" data-status="shipping">待收货 <span class="badge">1</span></button>
+                            <button class="order-tab" data-status="completed">已完成</button>
+                        </div>
+
+                        <!-- 订单列表 -->
+                        <div class="order-list" id="orderList">
+                            <!-- 订单由 JavaScript 动态渲染 -->
+                        </div>
+                    </section>
+
+                    <!-- 收货地址 -->
+                    <section id="address" class="content-section">
+                        <div class="section-header">
+                            <h2>收货地址</h2>
+                            <button class="btn-add" onclick="showAddressModal()">
+                                <i class="fas fa-plus"></i> 新增地址
+                            </button>
+                        </div>
+
+                        <div class="address-list">
+                            <!-- 地址列表由 JavaScript 动态渲染 -->
+                        </div>
+                    </section>
+
+                    <!-- 我的收藏 -->
+                    <section id="favorites" class="content-section">
+                        <div class="section-header">
+                            <h2>我的收藏</h2>
+                            <span class="count" id="favoritesCount">共 0 件商品</span>
+                        </div>
+                        <div class="favorites-grid" id="favoritesGrid">
+                            <!-- 动态渲染 -->
+                        </div>
+                    </section>
+
+                    <!-- 账户设置 -->
+                    <section id="profile" class="content-section">
+                        <div class="section-header">
+                            <h2>账户设置</h2>
+                        </div>
+
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>头像</label>
+                                <div class="avatar-upload">
+                                    <img src="images/avatar.jpg" alt="头像">
+                                    <button class="upload-btn">更换头像</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>昵称</label>
+                                <input type="text" value="用户111">
+                            </div>
+                            <div class="form-group">
+                                <label>手机号</label>
+                                <div class="input-with-btn">
+                                    <input type="text" value="138****8888" disabled>
+                                    <button>更换</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>邮箱</label>
+                                <input type="email" value="flower@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>性别</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="gender" checked> 男</label>
+                                    <label><input type="radio" name="gender" > 女</label>
+                                    <label><input type="radio" name="gender"> 沃尔玛购物袋</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>生日</label>
+                                <input type="date" value="1995-06-15">
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-save">保存修改</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 优惠券 -->
+                    <section id="coupons" class="content-section">
+                        <div class="section-header">
+                            <h2>我的优惠券</h2>
+                        </div>
+
+                        <div class="coupon-tabs">
+                            <button class="coupon-tab active">可使用 (3)</button>
+                            <button class="coupon-tab">已使用</button>
+                            <button class="coupon-tab">已过期</button>
+                        </div>
+
+                        <div class="coupon-list">
+                            <div class="coupon-card">
+                                <div class="coupon-left">
+                                    <span class="coupon-value">¥<strong>50</strong></span>
+                                    <span class="coupon-condition">满299可用</span>
+                                </div>
+                                <div class="coupon-right">
+                                    <h4>新人专享券</h4>
+                                    <p>全场通用</p>
+                                    <span class="coupon-date">有效期至 2025-12-31</span>
+                                </div>
+                                <button class="coupon-use">立即使用</button>
+                            </div>
+
+                            <div class="coupon-card">
+                                <div class="coupon-left">
+                                    <span class="coupon-value">¥<strong>30</strong></span>
+                                    <span class="coupon-condition">满199可用</span>
+                                </div>
+                                <div class="coupon-right">
+                                    <h4>会员专属券</h4>
+                                    <p>玫瑰专区可用</p>
+                                    <span class="coupon-date">有效期至 2025-12-25</span>
+                                </div>
+                                <button class="coupon-use">立即使用</button>
+                            </div>
+
+                            <div class="coupon-card">
+                                <div class="coupon-left">
+                                    <span class="coupon-value"><strong>9</strong>折</span>
+                                    <span class="coupon-condition">无门槛</span>
+                                </div>
+                                <div class="coupon-right">
+                                    <h4>生日特惠券</h4>
+                                    <p>全场通用</p>
+                                    <span class="coupon-date">有效期至 2025-12-15</span>
+                                </div>
+                                <button class="coupon-use">立即使用</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 订单详情弹窗 -->
+    <div class="modal" id="orderDetailModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>订单详情</h3>
+                <button class="modal-close" onclick="closeOrderDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="orderDetailContent">
+                <!-- 动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeOrderDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 支付弹窗 -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>订单支付</h3>
+                <button class="modal-close" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-info">
+                    <p class="payment-order-no">订单号：<span id="payOrderNo"></span></p>
+                    <p class="payment-amount">支付金额：<span id="payAmount"></span></p>
+                </div>
+                <div class="payment-methods-select">
+                    <label class="payment-option selected">
+                        <input type="radio" name="payMethod" value="wechat" checked>
+                        <i class="fab fa-weixin" style="color: #07c160;"></i>
+                        <span>微信支付</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payMethod" value="alipay">
+                        <i class="fab fa-alipay" style="color: #1677ff;"></i>
+                        <span>支付宝</span>
+                    </label>
+                </div>
+                <div class="payment-qrcode" id="paymentQrcode">
+                    <div class="qrcode-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>请使用微信扫码支付</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closePaymentModal()">取消支付</button>
+                <button class="btn-confirm" onclick="confirmPayment()">模拟支付成功</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 物流弹窗 -->
+    <div class="modal" id="logisticsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>物流信息</h3>
+                <button class="modal-close" onclick="closeLogisticsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="logisticsContent">
+                <!-- 动态填充 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeLogisticsModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增地址弹窗 -->
+    <div class="modal" id="addressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="addressModalTitle">新增收货地址</h3>
+                <button class="modal-close" onclick="closeAddressModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editAddressId">
+                <div class="form-group">
+                    <label>收件人 <span class="required">*</span></label>
+                    <input type="text" id="addressName" placeholder="请输入收件人姓名">
+                </div>
+                <div class="form-group">
+                    <label>手机号 <span class="required">*</span></label>
+                    <input type="tel" id="addressPhone" placeholder="请输入手机号码">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>省份 <span class="required">*</span></label>
+                        <select id="addressProvince">
+                            <option value="">请选择省份</option>
+                            <option value="北京市">北京市</option>
+                            <option value="上海市">上海市</option>
+                            <option value="广东省">广东省</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>城市 <span class="required">*</span></label>
+                        <select id="addressCity">
+                            <option value="">请选择城市</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>详细地址 <span class="required">*</span></label>
+                    <input type="text" id="addressDetail" placeholder="请输入详细地址">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="addressDefault"> 设为默认地址
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeAddressModal()">取消</button>
+                <button class="btn-confirm" onclick="saveAddress()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html#team">花艺师团队</a></li>
+                    <li><a href="about.html#store">门店地址</a></li>
+                    <li><a href="contact.html">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="help.html">配送说明</a></li>
+                    <li><a href="help.html#service">售后服务</a></li>
+                    <li><a href="help.html#faq">常见问题</a></li>
+                    <li><a href="help.html">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="products.html?category=rose">玫瑰花束</a></li>
+                    <li><a href="products.html?category=lily">百合花束</a></li>
+                    <li><a href="products.html?category=sunflower">向日葵</a></li>
+                    <li><a href="products.html?category=plant">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="tel:400-888-8888">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="mailto:service@huayuxuan.com">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 当前操作的订单ID
+        let currentPayingOrderId = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // 侧边导航切换
+            document.querySelectorAll('.user-nav .nav-item:not(.logout)').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.user-nav .nav-item').forEach(n => n.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tab = this.dataset.tab;
+                    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(tab).classList.add('active');
+                });
+            });
+
+            // 订单状态筛选
+            document.querySelectorAll('.order-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const status = this.dataset.status;
+                    document.querySelectorAll('.order-item').forEach(item => {
+                        if (status === 'all' || item.dataset.status === status) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 初始化订单列表
+            renderOrderList();
+            updateOrderStats();
+            
+            // 支付方式选择
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    this.querySelector('input').checked = true;
+                    
+                    const method = this.querySelector('input').value;
+                    const qrcodeText = method === 'wechat' ? '请使用微信扫码支付' : '请使用支付宝扫码支付';
+                    document.querySelector('.qrcode-placeholder p').textContent = qrcodeText;
+                });
+            });
+        });
+        
+        // 渲染订单列表
+        function renderOrderList() {
+            const orders = OrderManager.getOrders();
+            const container = document.getElementById('orderList');
+            
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="empty-orders"><i class="fas fa-file-alt"></i><p>暂无订单</p><a href="products.html" class="btn-shop">去逛逛</a></div>';
+                return;
+            }
+            
+            container.innerHTML = orders.map(order => `
+                <div class="order-item" data-status="${order.status}" data-id="${order.id}">
+                    <div class="order-header">
+                        <span class="order-no">订单号：${order.id}</span>
+                        <span class="order-time">${order.createTime}</span>
+                        <span class="order-status ${order.status}">${order.statusText}</span>
+                    </div>
+                    <div class="order-body">
+                        ${order.products.map(product => `
+                            <div class="order-product">
+                                <img src="${product.image}" alt="${product.name}">
+                                <div class="product-detail">
+                                    <h4>${product.name}</h4>
+                                    <p>${product.spec}</p>
+                                    <span class="qty">x${product.quantity}</span>
+                                </div>
+                                <div class="product-price">¥${product.price}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-footer">
+                        <div class="order-total">
+                            共${order.products.reduce((sum, p) => sum + p.quantity, 0)}件商品，合计：<span class="total-price">¥${order.totalPrice}</span>
+                        </div>
+                        <div class="order-actions">
+                            ${getOrderActions(order)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 根据订单状态获取操作按钮
+        function getOrderActions(order) {
+            switch(order.status) {
+                case 'pending':
+                    return `
+                        <button class="btn-cancel" onclick="cancelOrder('${order.id}')">取消订单</button>
+                        <button class="btn-pay" onclick="payOrder('${order.id}')">立即付款</button>
+                    `;
+                case 'processing':
+                    return `
+                        <button class="btn-secondary" onclick="contactService()">联系客服</button>
+                        <button class="btn-primary" onclick="viewOrderDetail('${order.id}')">查看详情</button>
+                    `;
+                case 'shipping':
+                    return `
+                        <button class="btn-secondary" onclick="viewLogistics('${order.id}')">查看物流</button>
+                        <button class="btn-primary" onclick="confirmReceive('${order.id}')">确认收货</button>
+                    `;
+                case 'completed':
+                    return `
+                        <button class="btn-secondary" onclick="buyAgain('${order.id}')">再次购买</button>
+                        <button class="btn-primary" onclick="viewOrderDetail('${order.id}')">查看详情</button>
+                    `;
+                case 'cancelled':
+                    return `
+                        <button class="btn-secondary" onclick="deleteOrder('${order.id}')">删除订单</button>
+                        <button class="btn-primary" onclick="viewOrderDetail('${order.id}')">查看详情</button>
+                    `;
+                default:
+                    return `<button class="btn-primary" onclick="viewOrderDetail('${order.id}')">查看详情</button>`;
+            }
+        }
+        
+        // 更新订单统计
+        function updateOrderStats() {
+            const stats = OrderManager.getOrderStats();
+            
+            // 更新标签页角标
+            const pendingBadge = document.querySelector('.order-tab[data-status="pending"] .badge');
+            const processingBadge = document.querySelector('.order-tab[data-status="processing"] .badge');
+            const shippingBadge = document.querySelector('.order-tab[data-status="shipping"] .badge');
+            
+            if (pendingBadge) pendingBadge.textContent = stats.pending || '';
+            if (processingBadge) processingBadge.textContent = stats.processing || '';
+            if (shippingBadge) shippingBadge.textContent = stats.shipping || '';
+            
+            // 更新用户统计
+            const orderCountEl = document.querySelector('.user-stats .stat:first-child .num');
+            if (orderCountEl) orderCountEl.textContent = stats.total;
+        }
+        
+        // 支付订单
+        function payOrder(orderId) {
+            const order = OrderManager.getOrder(orderId);
+            if (!order) return;
+            
+            currentPayingOrderId = orderId;
+            document.getElementById('payOrderNo').textContent = orderId;
+            document.getElementById('payAmount').textContent = '¥' + order.totalPrice;
+            document.getElementById('paymentModal').classList.add('show');
+        }
+        
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('show');
+            currentPayingOrderId = null;
+        }
+        
+        function confirmPayment() {
+            if (!currentPayingOrderId) return;
+            
+            const btn = document.querySelector('#paymentModal .btn-confirm');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 支付中...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                if (OrderManager.payOrder(currentPayingOrderId)) {
+                    alert('支付成功！');
+                    closePaymentModal();
+                    renderOrderList();
+                    updateOrderStats();
+                } else {
+                    alert('支付失败，请重试');
+                }
+                btn.innerHTML = '模拟支付成功';
+                btn.disabled = false;
+            }, 1500);
+        }
+        
+        // 取消订单
+        function cancelOrder(orderId) {
+            if (confirm('确定要取消这个订单吗？')) {
+                if (OrderManager.cancelOrder(orderId)) {
+                    alert('订单已取消');
+                    renderOrderList();
+                    updateOrderStats();
+                } else {
+                    alert('取消失败，请重试');
+                }
+            }
+        }
+        
+        // 确认收货
+        function confirmReceive(orderId) {
+            if (confirm('确认已收到商品吗？')) {
+                if (OrderManager.confirmReceive(orderId)) {
+                    alert('已确认收货，感谢您的购买！');
+                    renderOrderList();
+                    updateOrderStats();
+                } else {
+                    alert('操作失败，请重试');
+                }
+            }
+        }
+        
+        // 查看订单详情
+        function viewOrderDetail(orderId) {
+            const order = OrderManager.getOrder(orderId);
+            if (!order) return;
+            
+            const content = document.getElementById('orderDetailContent');
+            content.innerHTML = `
+                <div class="order-detail-info">
+                    <div class="detail-section">
+                        <h4><i class="fas fa-info-circle"></i> 订单信息</h4>
+                        <p><span>订单编号：</span>${order.id}</p>
+                        <p><span>订单状态：</span><em class="${order.status}">${order.statusText}</em></p>
+                        <p><span>下单时间：</span>${order.createTime}</p>
+                        ${order.paidTime ? `<p><span>支付时间：</span>${order.paidTime}</p>` : ''}
+                        ${order.shippedTime ? `<p><span>发货时间：</span>${order.shippedTime}</p>` : ''}
+                        ${order.completedTime ? `<p><span>完成时间：</span>${order.completedTime}</p>` : ''}
+                        ${order.cancelledTime ? `<p><span>取消时间：</span>${order.cancelledTime}</p>` : ''}
+                        <p><span>支付方式：</span>${order.paymentMethod}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4><i class="fas fa-map-marker-alt"></i> 收货信息</h4>
+                        <p><span>收件人：</span>${order.address.name}</p>
+                        <p><span>联系电话：</span>${order.address.phone}</p>
+                        <p><span>收货地址：</span>${order.address.detail}</p>
+                        <p><span>期望送达：</span>${order.deliveryTime}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4><i class="fas fa-shopping-bag"></i> 商品信息</h4>
+                        <div class="detail-products">
+                            ${order.products.map(p => `
+                                <div class="detail-product">
+                                    <img src="${p.image}" alt="${p.name}">
+                                    <div class="detail-product-info">
+                                        <h5>${p.name}</h5>
+                                        <p>${p.spec}</p>
+                                        <p class="detail-product-price">¥${p.price} x ${p.quantity}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="detail-section detail-total">
+                        <p>商品总价：<span>¥${order.totalPrice}</span></p>
+                        <p>运费：<span>¥0</span></p>
+                        <p class="final-total">实付金额：<span>¥${order.totalPrice}</span></p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('orderDetailModal').classList.add('show');
+        }
+        
+        function closeOrderDetailModal() {
+            document.getElementById('orderDetailModal').classList.remove('show');
+        }
+        
+        // 查看物流
+        function viewLogistics(orderId) {
+            const order = OrderManager.getOrder(orderId);
+            if (!order || !order.logistics) {
+                alert('暂无物流信息');
+                return;
+            }
+            
+            const content = document.getElementById('logisticsContent');
+            content.innerHTML = `
+                <div class="logistics-info">
+                    <div class="logistics-header">
+                        <p><strong>物流公司：</strong>${order.logistics.company}</p>
+                        <p><strong>运单号：</strong>${order.logistics.trackingNo}</p>
+                    </div>
+                    <div class="logistics-timeline">
+                        ${order.logistics.updates.map((update, index) => `
+                            <div class="timeline-item ${index === 0 ? 'active' : ''}">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <p class="timeline-time">${update.time}</p>
+                                    <p class="timeline-desc">${update.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('logisticsModal').classList.add('show');
+        }
+        
+        function closeLogisticsModal() {
+            document.getElementById('logisticsModal').classList.remove('show');
+        }
+        
+        // 再次购买
+        function buyAgain(orderId) {
+            const order = OrderManager.getOrder(orderId);
+            if (!order) return;
+            
+            order.products.forEach(product => {
+                CartManager.addItem({
+                    id: product.id,
+                    name: product.name,
+                    image: product.image,
+                    price: product.price,
+                    spec: product.spec,
+                    quantity: product.quantity
+                });
+            });
+            
+            alert('商品已加入购物车！');
+            window.location.href = 'cart.html';
+        }
+        
+        // 删除订单
+        function deleteOrder(orderId) {
+            if (confirm('确定要删除这个订单吗？删除后无法恢复。')) {
+                if (OrderManager.deleteOrder(orderId)) {
+                    alert('订单已删除');
+                    renderOrderList();
+                    updateOrderStats();
+                } else {
+                    alert('删除失败，只能删除已完成或已取消的订单');
+                }
+            }
+        }
+        
+        // 联系客服
+        function contactService() {
+            alert('客服热线：400-888-8888\n服务时间：9:00-21:00\n\n您也可以发送邮件至：service@huayuxuan.com');
+        }
+
+        // 地址弹窗
+        let editingAddressId = null;
+        
+        function showAddressModal() {
+            editingAddressId = null;
+            document.getElementById('addressModalTitle').textContent = '新增收货地址';
+            document.getElementById('editAddressId').value = '';
+            // 清空表单
+            document.getElementById('addressName').value = '';
+            document.getElementById('addressPhone').value = '';
+            document.getElementById('addressProvince').value = '';
+            document.getElementById('addressCity').value = '';
+            document.getElementById('addressDetail').value = '';
+            document.getElementById('addressDefault').checked = false;
+            document.getElementById('addressModal').classList.add('show');
+        }
+
+        function closeAddressModal() {
+            document.getElementById('addressModal').classList.remove('show');
+            editingAddressId = null;
+        }
+
+        function saveAddress() {
+            const name = document.getElementById('addressName').value.trim();
+            const phone = document.getElementById('addressPhone').value.trim();
+            const province = document.getElementById('addressProvince').value;
+            const city = document.getElementById('addressCity').value;
+            const detail = document.getElementById('addressDetail').value.trim();
+            const isDefault = document.getElementById('addressDefault').checked;
+            
+            if (!name || !phone || !detail || !province) {
+                alert('请填写完整的地址信息');
+                return;
+            }
+            
+            if (!/^1[3-9]\d{9}$/.test(phone)) {
+                alert('请输入正确的手机号码');
+                return;
+            }
+            
+            const addressData = {
+                name,
+                phone,
+                province,
+                city: city || '',
+                detail,
+                isDefault
+            };
+            
+            if (editingAddressId) {
+                AddressManager.updateAddress(editingAddressId, addressData);
+                alert('地址修改成功！');
+            } else {
+                AddressManager.addAddress(addressData);
+                alert('地址保存成功！');
+            }
+            
+            closeAddressModal();
+            renderAddressList();
+        }
+
+        function editAddress(id) {
+            const addresses = AddressManager.getAddresses();
+            const address = addresses.find(a => a.id === id);
+            if (!address) return;
+            
+            editingAddressId = id;
+            document.getElementById('addressModalTitle').textContent = '编辑收货地址';
+            document.getElementById('editAddressId').value = id;
+            document.getElementById('addressName').value = address.name;
+            document.getElementById('addressPhone').value = address.phone;
+            document.getElementById('addressProvince').value = address.province;
+            document.getElementById('addressDetail').value = address.detail;
+            document.getElementById('addressDefault').checked = address.isDefault;
+            
+            document.getElementById('addressModal').classList.add('show');
+        }
+
+        function deleteAddress(id) {
+            if (confirm('确定要删除这个地址吗？')) {
+                AddressManager.deleteAddress(id);
+                alert('地址已删除');
+                renderAddressList();
+            }
+        }
+
+        function setDefault(id) {
+            AddressManager.setDefault(id);
+            alert('已设为默认地址');
+            renderAddressList();
+        }
+        
+        // 渲染地址列表
+        function renderAddressList() {
+            const addresses = AddressManager.getAddresses();
+            const container = document.querySelector('.address-list');
+            
+            if (addresses.length === 0) {
+                container.innerHTML = '<div class="empty-address"><p>暂无收货地址</p></div>';
+                return;
+            }
+            
+            container.innerHTML = addresses.map(addr => `
+                <div class="address-card ${addr.isDefault ? 'default' : ''}">
+                    ${addr.isDefault ? '<div class="address-tag">默认</div>' : ''}
+                    <div class="address-info">
+                        <div class="address-name">
+                            <span class="name">${addr.name}</span>
+                            <span class="phone">${addr.phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')}</span>
+                        </div>
+                        <p class="address-detail">${addr.province} ${addr.city} ${addr.detail}</p>
+                    </div>
+                    <div class="address-actions">
+                        ${!addr.isDefault ? `<a href="javascript:void(0)" onclick="setDefault(${addr.id})"><i class="fas fa-check-circle"></i> 设为默认</a>` : ''}
+                        <a href="javascript:void(0)" onclick="editAddress(${addr.id})"><i class="fas fa-edit"></i> 编辑</a>
+                        <a href="javascript:void(0)" onclick="deleteAddress(${addr.id})"><i class="fas fa-trash"></i> 删除</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 初始化地址列表
+        renderAddressList();
+
+        // 收藏功能
+        function renderFavorites() {
+            FavoritesManager.initDefaultFavorites();
+            const favorites = FavoritesManager.getFavorites();
+            const grid = document.getElementById('favoritesGrid');
+            const countEl = document.getElementById('favoritesCount');
+            
+            countEl.textContent = '共 ' + favorites.length + ' 件商品';
+            
+            if (favorites.length === 0) {
+                grid.innerHTML = '<div class="empty-favorites"><i class="fas fa-heart"></i><p>暂无收藏商品</p><a href="products.html" class="btn-shop">去逛逛</a></div>';
+                return;
+            }
+            
+            grid.innerHTML = favorites.map(item => `
+                <div class="favorite-card" data-id="${item.id}">
+                    <button class="remove-btn" onclick="removeFavorite('${item.id}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="favorite-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="favorite-info">
+                        <h4>${item.name}</h4>
+                        <div class="favorite-price">
+                            <span class="price">¥${item.price}</span>
+                            ${item.originalPrice ? '<span class="original">¥' + item.originalPrice + '</span>' : ''}
+                        </div>
+                        <button class="add-cart-btn" onclick="addFavoriteToCart('${item.id}')">加入购物车</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeFavorite(id) {
+            if (confirm('确定要取消收藏吗？')) {
+                FavoritesManager.removeFavorite(id);
+                renderFavorites();
+            }
+        }
+
+        function addFavoriteToCart(id) {
+            const favorites = FavoritesManager.getFavorites();
+            const item = favorites.find(f => f.id === id);
+            if (item) {
+                CartManager.addItem({
+                    id: item.id,
+                    name: item.name,
+                    image: item.image,
+                    price: item.price,
+                    originalPrice: item.originalPrice,
+                    spec: '默认规格',
+                    quantity: 1
+                });
+                alert('已加入购物车！');
+            }
+        }
+
+        // 初始化收藏列表
+        renderFavorites();
+        
+        // 优惠券使用
+        document.querySelectorAll('.coupon-use').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('优惠券已复制到剪贴板，请在结算时使用！');
+                window.location.href = 'products.html';
+            });
+        });
+        
+        // 优惠券标签切换
+        document.querySelectorAll('.coupon-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.coupon-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // 这里可以根据标签筛选优惠券
+            });
+        });
+        
+        // 账户设置保存
+        document.querySelector('.btn-save').addEventListener('click', function() {
+            const nickname = document.querySelector('.profile-form input[type="text"]').value;
+            const email = document.querySelector('.profile-form input[type="email"]').value;
+            
+            if (!nickname.trim()) {
+                alert('请输入昵称');
+                return;
+            }
+            
+            if (!email.trim() || !email.includes('@')) {
+                alert('请输入有效的邮箱地址');
+                return;
+            }
+            
+            // 保存到 localStorage
+            localStorage.setItem('userProfile', JSON.stringify({
+                nickname: nickname,
+                email: email,
+                gender: document.querySelector('input[name="gender"]:checked')?.nextSibling?.textContent?.trim() || '保密',
+                birthday: document.querySelector('.profile-form input[type="date"]').value
+            }));
+            
+            // 更新页面显示的用户名
+            document.querySelector('.user-name').textContent = nickname;
+            
+            alert('保存成功！');
+        });
+        
+        // 加载用户资料
+        function loadUserProfile() {
+            const profile = localStorage.getItem('userProfile');
+            if (profile) {
+                const data = JSON.parse(profile);
+                document.querySelector('.profile-form input[type="text"]').value = data.nickname || '';
+                document.querySelector('.profile-form input[type="email"]').value = data.email || '';
+                document.querySelector('.profile-form input[type="date"]').value = data.birthday || '';
+                document.querySelector('.user-name').textContent = data.nickname || '用户111';
+            }
+        }
+        loadUserProfile();
+        
+        // 更换头像
+        document.querySelector('.upload-btn').addEventListener('click', function() {
+            alert('头像上传功能需要后端支持，这里仅作演示');
+        });
+        
+        // 更换手机号
+        document.querySelector('.input-with-btn button').addEventListener('click', function() {
+            const newPhone = prompt('请输入新手机号：');
+            if (newPhone && /^1[3-9]\d{9}$/.test(newPhone)) {
+                alert('验证码已发送到新手机，请注意查收');
+            } else if (newPhone) {
+                alert('请输入正确的手机号码');
+            }
+        });
+    </script>
+</body>
+</html>

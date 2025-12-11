@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花语轩 - 用心传递每一份美好</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">花语<span>轩</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">首页</a></li>
+                    <li><a href="products.html">全部鲜花</a></li>
+                    <li><a href="occasions.html">按场合选</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="products.html"><i class="fas fa-search"></i></a>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 轮播图 -->
+    <section class="hero-slider">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('images/slide01.jpg')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>让爱与美好<br>在花语中绽放</h1>
+                    <p>精选全球优质鲜花，专业花艺师手工制作</p>
+                    <a href="products.html" class="hero-btn">立即选购</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('images/slide02.jpg')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>圣诞特惠<br>温暖整个冬季</h1>
+                    <p>精选圣诞花束，满299减50</p>
+                    <a href="products.html?occasion=christmas" class="hero-btn">查看活动</a>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+        </div>
+        <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- 服务特色 -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-item">
+                <i class="fas fa-truck"></i>
+                <h4>全国配送</h4>
+                <p>覆盖200+城市</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-leaf"></i>
+                <h4>新鲜直达</h4>
+                <p>48小时内送达</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h4>品质保证</h4>
+                <p>不满意全额退款</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-headset"></i>
+                <h4>贴心服务</h4>
+                <p>7x12小时客服</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 场合分类 -->
+    <section class="occasions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>按场合选购</h2>
+                <a href="occasions.html" class="view-more">查看全部 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="occasions-grid">
+                <a href="products.html?occasion=love" class="occasion-card large">
+                    <img src="images/lover.jpg" alt="爱情表白">
+                    <div class="occasion-overlay">
+                        <h3>爱情表白</h3>
+                        <p>用花语诉说爱意</p>
+                    </div>
+                </a>
+                <a href="products.html?occasion=birthday" class="occasion-card">
+                    <img src="images/birthday.jpg" alt="生日祝福">
+                    <div class="occasion-overlay">
+                        <h3>生日祝福</h3>
+                    </div>
+                </a>
+                <a href="products.html?occasion=elder" class="occasion-card">
+                    <img src="images/elder.jpg" alt="长辈问候">
+                    <div class="occasion-overlay">
+                        <h3>长辈问候</h3>
+                    </div>
+                </a>
+                <a href="products.html?occasion=business" class="occasion-card">
+                    <img src="images/shangye.jpg" alt="商务庆典">
+                    <div class="occasion-overlay">
+                        <h3>商务庆典</h3>
+                    </div>
+                </a>
+                <a href="products.html?occasion=friend" class="occasion-card">
+                    <img src="images/friend.jpg" alt="友情纪念">
+                    <div class="occasion-overlay">
+                        <h3>友情纪念</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热销商品 -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>热销鲜花</h2>
+                <div class="product-tabs">
+                    <button class="tab-btn active" data-category="hot">热销榜</button>
+                    <button class="tab-btn" data-category="new">新品上市</button>
+                    <button class="tab-btn" data-category="sale">特惠专区</button>
+                </div>
+                <a href="products.html" class="view-more">查看全部 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" onclick="location.href='product-detail.html?id=1'">
+                    <div class="product-badge">热销</div>
+                    <div class="product-img">
+                        <img src="images/elder1.jpg" alt="热恋红玫瑰">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>热恋 · 99枝红玫瑰</h4>
+                        <p class="product-desc">浓情蜜意，爱你久久</p>
+                        <div class="product-price">
+                            <span class="current">¥999</span>
+                            <span class="original">¥1299</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=2'">
+                    <div class="product-img">
+                        <img src="images/elder4.jpg" alt="向日葵花束">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>阳光灿烂 · 6枝向日葵</h4>
+                        <p class="product-desc">愿你永远向阳而生</p>
+                        <div class="product-price">
+                            <span class="current">¥168</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=3'">
+                    <div class="product-badge new">新品</div>
+                    <div class="product-img">
+                        <img src="images/elder2.jpg" alt="粉玫瑰花束">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>初见 · 33枝粉玫瑰</h4>
+                        <p class="product-desc">三生三世，只爱你一人</p>
+                        <div class="product-price">
+                            <span class="current">¥399</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=4'">
+                    <div class="product-img">
+                        <img src="images/elder7.jpg" alt="康乃馨花束">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>感恩有您 · 19枝康乃馨</h4>
+                        <p class="product-desc">妈妈，您辛苦了</p>
+                        <div class="product-price">
+                            <span class="current">¥199</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=5'">
+                    <div class="product-badge sale">特惠</div>
+                    <div class="product-img">
+                        <img src="images/elder3.jpg" alt="香槟玫瑰">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>永恒 · 19枝香槟玫瑰</h4>
+                        <p class="product-desc">爱你是我最美的决定</p>
+                        <div class="product-price">
+                            <span class="current">¥299</span>
+                            <span class="original">¥359</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=6'">
+                    <div class="product-img">
+                        <img src="images/elder8.jpg" alt="白百合花束">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>纯洁祝福 · 11枝白百合</h4>
+                        <p class="product-desc">愿你被世界温柔以待</p>
+                        <div class="product-price">
+                            <span class="current">¥268</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=7'">
+                    <div class="product-img">
+                        <img src="images/flower05.jpg" alt="开业花篮">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>鸿运当头 · 开业花篮</h4>
+                        <p class="product-desc">生意兴隆，财源广进</p>
+                        <div class="product-price">
+                            <span class="current">¥688</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="location.href='product-detail.html?id=8'">
+                    <div class="product-badge new">新品</div>
+                    <div class="product-img">
+                        <img src="images/you_3.jpg" alt="毕业花束">
+                        <div class="product-actions">
+                            <button class="action-btn" title="加入收藏"><i class="far fa-heart"></i></button>
+                            <button class="action-btn" title="快速查看"><i class="far fa-eye"></i></button>
+                            <button class="action-btn" title="加入购物车"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>前程似锦 · 毕业花束</h4>
+                        <p class="product-desc">愿你前程似锦，未来可期</p>
+                        <div class="product-price">
+                            <span class="current">¥188</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section class="brand-section">
+        <div class="container">
+            <div class="brand-content">
+                <div class="brand-text">
+                    <span class="brand-tag">About Us</span>
+                    <h2>用心传递每一份美好</h2>
+                    <p>花语轩创立于2015年，我们相信每一朵花都有自己的语言。从云南到荷兰，我们精选全球优质花材；从设计到配送，我们用心对待每一个环节。</p>
+                    <p>9年来，我们已为超过50万用户传递了爱与祝福，覆盖全国200+城市。</p>
+                    <a href="about.html" class="brand-btn">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="brand-images">
+                    <img src="images/flower06.jpg" alt="花艺展示" class="img-1">
+                    <img src="images/flower07.jpg" alt="花艺制作" class="img-2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户评价 -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2>用户好评</h2>
+                <p>听听他们怎么说</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="images/avatar.jpg" alt="用户头像">
+                        <div class="review-user">
+                            <h4>小花花</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"送给女朋友的生日礼物，她超级喜欢！花很新鲜，包装也很精美，配送也很准时，下次还会回购！"</p>
+                    <span class="review-product">购买：热恋 · 99枝红玫瑰</span>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="images/elder9.jpg" alt="用户头像">
+                        <div class="review-user">
+                            <h4>阳光男孩</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"母亲节送给妈妈的康乃馨，妈妈收到后特别开心，说花很漂亮，养了一周还很新鲜。"</p>
+                    <span class="review-product">购买：感恩有您 · 19枝康乃馨</span>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="images/elder10.jpg" alt="用户头像">
+                        <div class="review-user">
+                            <h4>职场丽人</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"公司开业订的花篮，非常大气上档次，同事们都说好看。客服服务也很好，有问必答。"</p>
+                    <span class="review-product">购买：鸿运当头 · 开业花篮</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section class="subscribe-section">
+        <div class="container">
+            <div class="subscribe-content">
+                <h2>订阅我们</h2>
+                <p>第一时间获取新品上市、优惠活动等信息</p>
+                <form class="subscribe-form" onsubmit="return handleSubscribe(event)">
+                    <input type="email" placeholder="请输入您的邮箱地址" required>
+                    <button type="submit">订阅</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about.html">品牌故事</a></li>
+                    <li><a href="about.html#team">花艺师团队</a></li>
+                    <li><a href="contact.html">门店地址</a></li>
+                    <li><a href="contact.html">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="help.html">配送说明</a></li>
+                    <li><a href="help.html#service">售后服务</a></li>
+                    <li><a href="help.html">常见问题</a></li>
+                    <li><a href="help.html">隐私政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>商品分类</h4>
+                <ul>
+                    <li><a href="products.html?category=rose">玫瑰花束</a></li>
+                    <li><a href="products.html?category=lily">百合花束</a></li>
+                    <li><a href="products.html?category=sunflower">向日葵</a></li>
+                    <li><a href="products.html?category=plant">绿植盆栽</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="tel:400-888-8888">客服热线：400-888-8888</a></li>
+                    <li><a href="#">服务时间：9:00-21:00</a></li>
+                    <li><a href="mailto:service@huayuxuan.com">客服邮箱：service@huayuxuan.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 花语轩 HuaYuXuan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
