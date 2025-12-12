@@ -685,6 +685,12 @@
     object-fit: cover;
 }
 
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    display: block;
+}
+
 .map-info {
     background: #fff;
     padding: 25px 30px;
